@@ -1,13 +1,13 @@
 import { gsap } from "gsap";
 import "./style.css";
 
-gsap.to(".box", {
-  x: 500,
+gsap.from("h1 span", {
+  yPercent: 100,
+  opacity: 0,
   duration: 1,
-  delay: 0.5,
-  ease: "power2.out",
+  ease: "expo.out",
   stagger: {
-    each: 0.1,
+    each: 0.08,
     from: "center"
   }
 });
