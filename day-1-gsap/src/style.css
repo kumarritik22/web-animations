@@ -9,7 +9,33 @@ body {
   overflow: hidden;
 }
 
-#app {
+.box1, .box2, .box3, .box4, .box5 {
+  height: 100px;
+  width: 100px;
+  margin-top: 1rem;
+}
+
+.box1 {
+  background-color: red;
+}
+
+.box2 {
+  background-color: rgb(255, 225, 0);
+}
+
+.box3 {
+  background-color: rgb(0, 255, 213);
+}
+
+.box4 {
+  background-color: rgb(200, 0, 255);
+}
+
+.box5 {
+  background-color: rgb(255, 0, 162);
+}
+
+/* #app {
   height: 100vh;
   width: 100%;
   display: flex;
@@ -30,4 +56,4 @@ h1 {
 
 h1 span {
   display: inline-block;
-}
+} */

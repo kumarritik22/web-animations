@@ -1,13 +1,27 @@
 import { gsap } from "gsap";
 import "./style.css";
 
-gsap.from("h1 span", {
-  yPercent: 100,
-  opacity: 0,
+const tl = gsap.timeline();
+
+tl.to(".box1", {
+  x: 500,
   duration: 1,
-  ease: "expo.out",
-  stagger: {
-    each: 0.08,
-    from: "center"
-  }
+  ease: "power4.out",
+  delay: 0.5
+}).to(".box2", {
+  x: 500,
+  duration: 1,
+  ease: "power4.out"
+}).to(".box3", {
+  x: 500,
+  duration: 1,
+  ease: "power4.out"
+}).to(".box4", {
+  x: 500,
+  duration: 1,
+  ease: "power4.out"
+}).to(".box5", {
+  x: 500,
+  duration: 1,
+  ease: "power4.out"
 });
