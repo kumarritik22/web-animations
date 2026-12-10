@@ -3,6 +3,6 @@ import "./style.css";
 
 gsap.to(".box", {
   duration: 2.5,
-  ease: "bounce.inOut",
+  ease: "elastic.inOut(1,0.3)",
   x: 700
 });
