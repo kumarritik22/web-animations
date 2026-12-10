@@ -1,14 +1,21 @@
 import { gsap } from "gsap";
 import "./style.css";
 
-gsap.set(".box", {
-  x: -300
-});
-
 gsap.to(".box", {
-  x: 1400,
+  x: 500,
   duration: 1.5,
   delay: 0.5,
   ease: "power2.inOut",
-  repeat: -1
+
+  onStart: () => {
+    console.log("The animation has started!");
+  },
+
+  onComplete: () => {
+    console.log("The animation has completed!");
+  },
+
+  onUpdate: () => {
+    console.log("Frames");
+  }
 });
