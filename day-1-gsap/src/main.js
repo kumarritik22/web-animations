@@ -11,3 +11,16 @@ gsap.to(obj, {
     console.log(obj.a);
   }
 });
+
+gsap.fromTo(
+  ".box",
+  {
+    x: 0
+  },
+  {
+    x: 500,
+    y: 300,
+    durations: 2,
+    delay: 0.5
+  }
+);
