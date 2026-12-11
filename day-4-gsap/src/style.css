@@ -11,7 +11,8 @@ body {
 .box1, .box2, .box3, .box4, .box5 {
   height: 100px;
   width: 100px;
-  margin-top: 1rem;
+  margin-top: 0.5rem;
+  margin-left: 0.5rem;
 }
 
 .box1 {
@@ -40,4 +41,5 @@ button {
   padding-inline: 0.75rem;
   padding-block: 0.25rem;
   cursor: pointer;
+  margin-left: 0.5rem;
 }
