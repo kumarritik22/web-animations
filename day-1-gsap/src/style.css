@@ -24,7 +24,7 @@ body {
 
 .loaderCount h1 {
   font-family: Arial, Helvetica, sans-serif;
-  font-size: 5rem;
+  font-size: 3rem;
   font-weight: 300;
 }
 
@@ -32,7 +32,7 @@ body {
   height: 100vh;
   width: 100%;
   position: absolute;
-  z-index: -1;
+  z-index: 0;
 }
 
 .background img {
@@ -49,6 +49,8 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  position: relative;
+  z-index: 1;
 }
 
 .heading {
@@ -57,8 +59,8 @@ body {
 
 .heading h1 {
   font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
-  font-size: 7rem;
-  font-weight: 400;
+  font-size: 6rem;
+  font-weight: 300;
 }
 
 .subheading {

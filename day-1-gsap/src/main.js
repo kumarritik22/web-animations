@@ -16,12 +16,12 @@ const interval = setInterval(() => {
 function landingAnimation() {
   const tl = gsap.timeline();
 
-  tl.to("loaderCount", {
+  tl.to(".loaderCount", {
     opacity: 0,
     duration: 1.6,
     ease: "power3.out",
   })
-  .to("loader", {
+  .to(".loader", {
     yPercent: -100,
     duration: 1.2,
     ease: "expo.out",
