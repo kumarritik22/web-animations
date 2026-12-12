@@ -1,15 +1,19 @@
 import './style.css';
 import { gsap } from "gsap";
-import { SplitText } from "gsap/SplitText";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+    
 import { Draggable } from "gsap/Draggable";
+import { InertiaPlugin } from "gsap/InertiaPlugin";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { SplitText } from "gsap/SplitText";
 
-gsap.registerPlugin(SplitText, ScrollTrigger, Draggable);
+gsap.registerPlugin(Draggable, InertiaPlugin, ScrollTrigger, SplitText);
 
 Draggable.create(".box", {
   bounds: "#app",
   type: "x, y",
   edgeResistance: 1,
+  inertia: true,
+  dragResistance: 0.3,
 });
 
 // const split = new SplitText(".title h1", { 
