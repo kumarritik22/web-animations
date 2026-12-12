@@ -27,3 +27,16 @@ body {
   font-weight: 200;
   text-transform: uppercase;
 }
+
+.box {
+  height: 200px;
+  width: 200px;
+  background-color: orangered;
+  border-radius: 10px;
+  transition: transform 0.15s ease;
+  cursor: pointer;
+}
+
+.box:active {
+  transform: scale(0.95);
+}
