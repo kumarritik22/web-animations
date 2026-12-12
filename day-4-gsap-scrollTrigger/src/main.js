@@ -25,7 +25,13 @@ const tl = gsap.timeline({
 tl.to(".imageDiv", {
     scale: 1,
     ease: "power4.out",
-}).to(".content", {
+})
+.to(".titleGroup", {
     gap: "5rem"
 }, "<",
-);
+)
+.to(".tagline", {
+  opacity: 1,
+  y: 0,
+  duration: 0.6
+});
