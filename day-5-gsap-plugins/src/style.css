@@ -29,6 +29,7 @@ body {
   height: 60%;
   width: 30%;
   object-fit: cover;
+  border-radius: 10px;
 }
 
 .imageShow {

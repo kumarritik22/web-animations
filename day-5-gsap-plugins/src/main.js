@@ -18,6 +18,30 @@ planImg.addEventListener("click", () => {
 
   document.querySelector(".imageShow").appendChild(planImg);
   document.querySelector(".imageGallery").appendChild(disciplineImg);
+  document.querySelector(".imageGallery").appendChild(planImg);
+  document.querySelector(".imageShow").appendChild(disciplineImg);
+
+  Flip.from(state, {
+    duration: 1.3,
+    ease: "power3.inOut",
+    absolute: true,
+    scale: true,
+  });
+
+  Flip.from(state2, {
+    duration: 1.3,
+    ease: "power3.inOut",
+    absolute: true,
+    scale: true,
+  });
+});
+
+disciplineImg.addEventListener("click", () => {
+  const state = Flip.getState(planImg);
+  const state2 = Flip.getState(disciplineImg);
+
+  document.querySelector(".imageShow").appendChild(planImg);
+  document.querySelector(".imageGallery").appendChild(disciplineImg);
 
   Flip.from(state, {
     duration: 1.3,
