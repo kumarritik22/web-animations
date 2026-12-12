@@ -5,7 +5,8 @@
 }
 
 body {
-  background-color: #222;
+  background-color: #111;
+  overflow-x: hidden;
 }
 
 .page {
@@ -15,16 +16,17 @@ body {
 
 .page2 {
   position: relative;
+  overflow: hidden;
 }
 
 .content {
   position: absolute;
-  height: 100%;
-  width: 100%;
+  inset: 0;
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 5;
+  pointer-events: none;
 }
 
 .titleGroup {
@@ -35,20 +37,35 @@ body {
 
 .titleGroup h1 {
   font-family: 'Cinzel', serif;
-  font-size: 3rem;
-  font-weight: 500;
-  color: #e6b85c;
+  font-size: clamp(1.8rem, 3.6vw, 3.2rem);
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #fff6e5;
+  text-shadow: 0 6px 25px rgba(0, 0, 0, 0.9), 0 0 40px rgba(0, 0, 0, 0.65);
 }
 
 .tagline {
   font-family: 'Cinzel', serif;
-  font-size: 1.5rem;
+  font-size: clamp(0.72rem, 1.3vw, 0.92rem);
   font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
   position: absolute;
-  top: calc(70% + 2rem);
+  bottom: 8vh;
   width: 100%;
+  padding: 0.55rem 1.5rem;
   text-align: center;
-  color: green;
+  color: #fff6e5;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(15, 10, 6, 0.42) 30%,
+    rgba(15, 10, 6, 0.42) 70%,
+    transparent
+  );
+  border-top: 1px solid rgba(230, 184, 92, 0.22);
+  border-bottom: 1px solid rgba(230, 184, 92, 0.22);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95), 0 0 18px rgba(0, 0, 0, 0.8);
   opacity: 0;
   transform: translateY(20px);
 }
@@ -57,6 +74,14 @@ body {
   height: 100%;
   width: 100%;
   transform-origin: center;
+  position: relative;
+}
+
+.imageDiv::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.15) 60%, transparent 100%);
 }
 
 img {

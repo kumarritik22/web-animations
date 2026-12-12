@@ -8,30 +8,37 @@ gsap.set(".imageDiv", {
     scale: 0.3,
 });
 
-gsap.set(".content", {
-    gap: "50rem",
-});
-
 const tl = gsap.timeline({
     scrollTrigger: {
         trigger: ".page2",
         start: "top top",
         end: "top -100%",
-        scrub: true,
+        scrub: 1,
         pin: true,
     },
 });
 
 tl.to(".imageDiv", {
     scale: 1,
-    ease: "power4.out",
+    ease: "power3.out",
+    duration: 1,
 })
-.to(".titleGroup", {
-    gap: "5rem"
-}, "<",
-)
-.to(".tagline", {
-  opacity: 1,
-  y: 0,
-  duration: 0.6
-});
+    .to(
+        ".titleGroup",
+        {
+            ease: "power3.out",
+            gap: "3.5rem",
+            duration: 1,
+        }, 
+        "<"
+    )
+    .to(
+        ".tagline",
+        {  
+            opacity: 1,
+            y: 0,
+            ease: "power2.out",
+            duration: 0.4
+        },
+        "=-0.25"
+    );
