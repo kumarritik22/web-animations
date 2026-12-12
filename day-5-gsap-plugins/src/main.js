@@ -22,27 +22,14 @@ planImg.addEventListener("click", () => {
   Flip.from(state, {
     duration: 1.3,
     ease: "power3.inOut",
+    absolute: true,
+    scale: true,
   });
 
   Flip.from(state2, {
     duration: 1.3,
     ease: "power3.inOut",
+    absolute: true,
+    scale: true,
   });
 });
-
-// const split = new SplitText(".title h1", { 
-//   type: "chars, words, lines",
-//   wordsClass: "titleWord",
-//   charsClass: "titleChars",
-// });
-
-// gsap.from(split.chars, {
-//   yPercent: 100,
-//   opacity: 0,
-//   duration: 1.2,
-//   ease: "expo.out",
-//   stagger: {
-//     each: 0.05,
-//     from: "start",
-//   },
-// });

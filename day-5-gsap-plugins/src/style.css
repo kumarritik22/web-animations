@@ -17,30 +17,6 @@ body {
   justify-content: center;
 }
 
-.titleWord, .titleChars {
-  overflow: hidden;
-}
-
-.title h1 {
-  font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
-  font-size: 5rem;
-  font-weight: 200;
-  text-transform: uppercase;
-}
-
-.box {
-  height: 200px;
-  width: 200px;
-  background-color: orangered;
-  border-radius: 10px;
-  transition: transform 0.15s ease;
-  cursor: pointer;
-}
-
-.box:active {
-  transform: scale(0.95);
-}
-
 .imageGallery {
   height: 30%;
   width: 20%;
