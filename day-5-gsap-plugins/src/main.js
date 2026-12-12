@@ -5,15 +5,15 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(SplitText, ScrollTrigger);
 
-const split = new SplitText(".title h1", { type: "chars" });
+const split = new SplitText(".title h1", { type: "chars, words, lines" });
 
-gsap.from(split.chars, {
+gsap.from(split.words, {
   yPercent: 100,
   opacity: 0,
   duration: 1.2,
   ease: "expo.out",
   stagger: {
-    each: 0.09,
+    each: 1,
     from: "start",
   },
 });
