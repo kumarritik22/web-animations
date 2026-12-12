@@ -27,7 +27,7 @@ tl.to(".imageDiv", {
         ".titleGroup",
         {
             ease: "power3.out",
-            gap: "3.5rem",
+            gap: "3rem",
             duration: 1,
         }, 
         "<"
@@ -40,5 +40,5 @@ tl.to(".imageDiv", {
             ease: "power2.out",
             duration: 0.4
         },
-        "=-0.25"
+        "<0.6"
     );
