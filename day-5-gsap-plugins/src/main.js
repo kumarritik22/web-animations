@@ -5,7 +5,6 @@ import { Flip } from "gsap/Flip";
 gsap.registerPlugin(Flip);
 
 const imageGallery = document.querySelector(".imageGallery");
-
 const imageShow = document.querySelector(".imageShow");
 
 imageGallery.addEventListener("click", (event) => {
@@ -23,7 +22,7 @@ imageGallery.addEventListener("click", (event) => {
   imageGallery.appendChild(currentImage);
 
   Flip.from(state, {
-    duration: 1.3,
+    duration: 1,
     ease: "power3.inOut",
     absolute: true,
     scale: true,
