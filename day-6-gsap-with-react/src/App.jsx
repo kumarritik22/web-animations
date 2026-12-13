@@ -1,30 +1,16 @@
-import { gsap } from "gsap";
-import { useRef } from 'react';
-import { useGSAP } from "@gsap/react";
+import { motion } from "motion/react";
 
 const App = () => {
 
-  const boxRef = useRef([]);
-  const containerRef = useRef(null);
-
-  const { contextSafe } = useGSAP(() => {
-    gsap.to(boxRef.current, {
-      x: 700,
-      duration: 1,
-      delay: 0.5,
-      stagger: 0.2,
-    });
-  }, {
-    scope: containerRef.current,
-    dependencies: [],
-    revertOnUpdate: true,
-  });
 
   return (
-    <div ref={containerRef}>
-      <div ref={(el) => boxRef.current.push(el)} className="box"></div>
-      <div ref={(el) => boxRef.current.push(el)} className="box"></div>
-      <div ref={(el) => boxRef.current.push(el)} className="box"></div>
+    <div>
+      <motion.div 
+        className="box"
+        initial={{ opacity: 0.1 }}
+        animate={{ x: 700, opacity: 1 }}
+        transition={{ duration: 1, delay: 0.5 }}
+      ></motion.div>
     </div>
   )
 }
