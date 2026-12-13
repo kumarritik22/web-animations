@@ -12,33 +12,8 @@ gsap.registerPlugin(Draggable,Flip,InertiaPlugin,ScrollTrigger,SplitText);
 const planImg = document.querySelector(".plan");
 const disciplineImg = document.querySelector(".discipline");
 
-planImg.addEventListener("click", () => {
-  const state = Flip.getState(planImg);
-  const state2 = Flip.getState(disciplineImg);
-
-  document.querySelector(".imageShow").appendChild(planImg);
-  document.querySelector(".imageGallery").appendChild(disciplineImg);
-  document.querySelector(".imageGallery").appendChild(planImg);
-  document.querySelector(".imageShow").appendChild(disciplineImg);
-
-  Flip.from(state, {
-    duration: 1.3,
-    ease: "power3.inOut",
-    absolute: true,
-    scale: true,
-  });
-
-  Flip.from(state2, {
-    duration: 1.3,
-    ease: "power3.inOut",
-    absolute: true,
-    scale: true,
-  });
-});
-
-disciplineImg.addEventListener("click", () => {
-  const state = Flip.getState(planImg);
-  const state2 = Flip.getState(disciplineImg);
+function swapImages() {
+  const state = Flip.getState([planImg, disciplineImg]);
 
   document.querySelector(".imageShow").appendChild(planImg);
   document.querySelector(".imageGallery").appendChild(disciplineImg);
@@ -49,11 +24,7 @@ disciplineImg.addEventListener("click", () => {
     absolute: true,
     scale: true,
   });
+};
 
-  Flip.from(state2, {
-    duration: 1.3,
-    ease: "power3.inOut",
-    absolute: true,
-    scale: true,
-  });
-});
+planImg.addEventListener("click", swapImages);
+disciplineImg.addEventListener("click", swapImages);
