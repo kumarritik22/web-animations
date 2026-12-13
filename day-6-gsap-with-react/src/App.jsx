@@ -1,11 +1,10 @@
 import { gsap } from "gsap";
 import { useRef } from 'react';
 import { useGSAP } from "@gsap/react";
-import AnimateOnX from "./components/AnimateOnX.jsx";
 
 const App = () => {
 
-  const boxRef = useRef(null);
+  const boxRef = useRef([]);
   const containerRef = useRef(null);
 
   const { contextSafe } = useGSAP(() => {
@@ -13,6 +12,7 @@ const App = () => {
       x: 700,
       duration: 1,
       delay: 0.5,
+      stagger: 0.2,
     });
   }, {
     scope: containerRef.current,
@@ -22,14 +22,9 @@ const App = () => {
 
   return (
     <div ref={containerRef}>
-      <div ref={boxRef} className="box"></div>
-      <AnimateOnX>
-        <div className="box2"></div>
-      </AnimateOnX>
-
-      <AnimateOnX>
-        <div className="box3"></div>
-      </AnimateOnX>
+      <div ref={(el) => boxRef.current.push(el)} className="box"></div>
+      <div ref={(el) => boxRef.current.push(el)} className="box"></div>
+      <div ref={(el) => boxRef.current.push(el)} className="box"></div>
     </div>
   )
 }
