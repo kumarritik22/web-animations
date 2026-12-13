@@ -1,22 +1,26 @@
 import './style.css';
 import { gsap } from "gsap";
-    
-import { Draggable } from "gsap/Draggable";
 import { Flip } from "gsap/Flip";
-import { InertiaPlugin } from "gsap/InertiaPlugin";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { SplitText } from "gsap/SplitText";
 
-gsap.registerPlugin(Draggable,Flip,InertiaPlugin,ScrollTrigger,SplitText);
+gsap.registerPlugin(Flip);
 
-const planImg = document.querySelector(".plan");
-const disciplineImg = document.querySelector(".discipline");
+const imageGallery = document.querySelector(".imageGallery");
 
-function swapImages() {
-  const state = Flip.getState([planImg, disciplineImg]);
+const imageShow = document.querySelector(".imageShow");
 
-  document.querySelector(".imageShow").appendChild(planImg);
-  document.querySelector(".imageGallery").appendChild(disciplineImg);
+imageGallery.addEventListener("click", (event) => {
+  const clickedImage = event.target.closest("img");
+
+  if (!clickedImage || !imageGallery.contains(clickedImage)) return;
+
+  const currentImage = imageShow.querySelector("img");
+
+  if (!currentImage) return;
+
+  const state = Flip.getState([clickedImage, currentImage]);
+
+  imageShow.appendChild(clickedImage);
+  imageGallery.appendChild(currentImage);
 
   Flip.from(state, {
     duration: 1.3,
@@ -24,7 +28,4 @@ function swapImages() {
     absolute: true,
     scale: true,
   });
-};
-
-planImg.addEventListener("click", swapImages);
-disciplineImg.addEventListener("click", swapImages);
+});
