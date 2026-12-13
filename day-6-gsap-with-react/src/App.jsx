@@ -12,7 +12,7 @@ const App = () => {
     gsap.to(boxRef.current, {
       x: 700,
       duration: 1,
-      delay: 1.5,
+      delay: 0.5,
     });
   }, {
     scope: containerRef.current,

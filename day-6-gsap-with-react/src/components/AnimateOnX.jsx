@@ -12,7 +12,7 @@ const AnimateOnX = ({ children }) => {
             duration: 1,
             delay: 0.5,
         });
-    });
+    }, { scope: containerRef.current });
 
   return (
     <div ref={containerRef}>
