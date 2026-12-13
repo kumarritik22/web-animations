@@ -15,3 +15,15 @@ html, body {
     width: 200px;
     background-color: orangered;
 }
+
+.box2 {
+    height: 200px;
+    width: 200px;
+    background-color: skyblue;
+}
+
+.box3 {
+    height: 200px;
+    width: 200px;
+    background-color: pink;
+}
