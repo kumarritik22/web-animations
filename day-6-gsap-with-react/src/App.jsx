@@ -2,19 +2,57 @@ import { motion } from "motion/react";
 
 const App = () => {
 
+  const boxVariant = {
+    hidden: {
+      opacity: 0,
+    },
+    visible: {
+      opacity: 1,
+      x: 800
+    },
+  };
 
   return (
     <div>
-      <div className="page"></div>
-      <motion.div 
+      <motion.div
+        variants={boxVariant}
         className="box"
-        initial={{ opacity: 0.1, scale: 0.7 }}
-        // animate={{ x: 700, opacity: 1 }}
+        initial="hidden"
+        animate="visible"
         transition={{ duration: 0.5, ease: "easeInOut"}}
-        whileInView={{ opacity: 1, scale: 1 }}
-        viewport={{ once: false, amount: 1 }}
       ></motion.div>
-      <div className="page"></div>
+
+      <motion.div
+        variants={boxVariant}
+        className="box"
+        initial="hidden"
+        animate="visible"
+        transition={{ duration: 0.5, ease: "easeInOut"}}
+      ></motion.div>
+
+      <motion.div
+        variants={boxVariant} 
+        className="box"
+        initial="hidden"
+        animate="visible"
+        transition={{ duration: 0.5, ease: "easeInOut"}}
+      ></motion.div>
+
+      <motion.div
+        variants={boxVariant} 
+        className="box"
+        initial="hidden"
+        animate="visible"
+        transition={{ duration: 0.5, ease: "easeInOut"}}
+      ></motion.div>
+
+      <motion.div
+        variants={boxVariant} 
+        className="box"
+        initial="hidden"
+        animate="visible"
+        transition={{ duration: 0.5, ease: "easeInOut"}}
+      ></motion.div>
     </div>
   )
 }
