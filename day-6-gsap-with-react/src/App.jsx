@@ -1,61 +1,32 @@
-import { motion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
+import { useState } from "react";
 
 const App = () => {
 
-  const containerVariant = {
-    hidden: {},
-    visible: {},
-  };
-
-  const boxVariant = {
-    hidden: {
-      opacity: 0,
-    },
-    visible: {
-      opacity: 1,
-      x: 800
-    },
-  };
+  const [show, setShow] = useState(false);
 
   return (
     <div>
-      <motion.div 
-        className="containerDiv"
-        variants={containerVariant}
-        initial= "hidden"
-        animate= "visible"
-        transition={{ staggerChildren: 0.1 }}
+      <button
+        onClick={() => {
+          setShow((prev) => !prev);
+        }}
       >
-        <motion.div
-          className="box"
-          variants={boxVariant}
-          transition={{ duration: 1, ease: "easeInOut"}}
-        ></motion.div>
-
-        <motion.div
-          className="box"
-          variants={boxVariant}
-          transition={{ duration: 1, ease: "easeInOut"}}
-        ></motion.div>
-
-        <motion.div
-          className="box"
-          variants={boxVariant} 
-          transition={{ duration: 1, ease: "easeInOut"}}
-        ></motion.div>
-
-        <motion.div
-          className="box"
-          variants={boxVariant} 
-          transition={{ duration: 1, ease: "easeInOut"}}
-        ></motion.div>
-
-        <motion.div
-          className="box"
-          variants={boxVariant} 
-          transition={{ duration: 1, ease: "easeInOut"}}
-        ></motion.div>
-      </motion.div>
+        Click Me
+      </button>
+      <AnimatePresence>
+        { show && (
+          <motion.div 
+            className="box"
+            initial={{ y: 300, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ duration: 1 }}
+            exit={{ y: 300, opacity: 0 }}
+          >
+            {" "}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   )
 }
