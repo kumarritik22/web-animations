@@ -12,6 +12,8 @@ const camera = new THREE.PerspectiveCamera(
   100
 );
 
+camera.position.z = 5;
+
 // Creating mesh(3d object) in three.js
 const geometry = new THREE.BoxGeometry(1, 1, 1);
 const material = new THREE.MeshBasicMaterial({ color: 0xff3300 });
