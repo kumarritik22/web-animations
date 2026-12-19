@@ -17,7 +17,12 @@ const timer = new THREE.Timer();
 // Texture Loader
 const textureLoader = new THREE.TextureLoader();
 
-const texture = textureLoader.load("./jatayu.png");
+const texture = textureLoader.load(
+  "./jatayu.png",
+  () => { console.log("Texture loaded") },
+  () => { console.log("Texture is loading") },
+  () => { console.log("Error appeared while loading texture") },
+);
 
 // Creating camera
 const camera = new THREE.PerspectiveCamera(
