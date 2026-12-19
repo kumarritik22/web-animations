@@ -39,6 +39,16 @@ const ambientLight = new THREE.AmbientLight("rgb(255, 255, 255)", 2);
 
 scene.add(ambientLight);
 
+const directionalLight = new THREE.DirectionalLight("#ffffff", 3);
+
+directionalLight.position.set(-1, 1, -2);
+
+scene.add(directionalLight);
+
+const directionalLightHelper = new THREE.DirectionalLightHelper(directionalLight);
+
+scene.add(directionalLightHelper);
+
 // Creating mesh(3d object)
 const geometry = new THREE.BoxGeometry(1, 1, 1);
 const material = new THREE.MeshStandardMaterial({ color: "orangered" });
