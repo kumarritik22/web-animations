@@ -30,6 +30,8 @@ const material = new THREE.MeshBasicMaterial({ color: 0xff3300 });
 
 const cube = new THREE.Mesh(geometry, material);
 
+cube.position.set(-1, 1, 2);
+
 scene.add(cube);
 
 // Canvas (Parda)
