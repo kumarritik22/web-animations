@@ -30,4 +30,12 @@ const renderer = new THREE.WebGLRenderer({ canvas });
 
 renderer.setSize(window.innerWidth, window.innerHeight);
 
-renderer.render(scene, camera);
+const animate = () => {
+  cube.rotation.y += 0.05;
+  
+  renderer.render(scene, camera);
+
+  requestAnimationFrame(animate);
+};
+
+animate();
