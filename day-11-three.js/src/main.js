@@ -26,11 +26,12 @@ camera.position.z = 5;
 
 // Creating mesh(3d object)
 const geometry = new THREE.BoxGeometry(1, 1, 1);
+// const geometry = new THREE.ConeGeometry( 5, 20, 32 );
 const material = new THREE.MeshBasicMaterial({ color: 0xff3300 });
 
 const cube = new THREE.Mesh(geometry, material);
 
-cube.scale.set(2, 3, 4);
+cube.rotation.z = Math.PI / 3;
 
 scene.add(cube);
 
