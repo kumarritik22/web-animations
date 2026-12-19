@@ -14,6 +14,11 @@ const scene = new THREE.Scene();
 // Timer
 const timer = new THREE.Timer();
 
+// Texture Loader
+const textureLoader = new THREE.TextureLoader();
+
+const texture = textureLoader.load("./jatayu.png");
+
 // Creating camera
 const camera = new THREE.PerspectiveCamera(
   75,
@@ -25,13 +30,10 @@ const camera = new THREE.PerspectiveCamera(
 camera.position.z = 5;
 
 // Creating mesh(3d object)
-// const geometry = new THREE.BoxGeometry(1, 1, 1);
-const geometry = new THREE.ConeGeometry( 5, 20, 32 );
-const material = new THREE.MeshBasicMaterial({ color: 0xff3300 });
+const geometry = new THREE.BoxGeometry(1, 1, 1);
+const material = new THREE.MeshBasicMaterial({ map: texture });
 
 const cube = new THREE.Mesh(geometry, material);
-
-// cube.rotation.z = Math.PI / 3;
 
 scene.add(cube);
 
@@ -64,7 +66,7 @@ const animate = () => {
 
   const elapsedTime = timer.getElapsed();
 
-  // cube.rotation.y = elapsedTime;
+  cube.rotation.y = elapsedTime;
 
   controls.update();
 
