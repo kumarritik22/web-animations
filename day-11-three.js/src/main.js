@@ -5,6 +5,9 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 // Creating scene in three.js
 const scene = new THREE.Scene();
 
+// Timer
+const timer = new THREE.Timer();
+
 // Creating camera in three.js
 const camera = new THREE.PerspectiveCamera(
   75,
@@ -36,12 +39,17 @@ controls.enableDamping = true;
 renderer.setSize(window.innerWidth, window.innerHeight);
 
 const animate = () => {
+  requestAnimationFrame(animate);
+
+  timer.update();
+
+  const elapsedTime = timer.getElapsed();
+
+  cube.rotation.y = elapsedTime;
 
   controls.update();
-  
-  renderer.render(scene, camera);
 
-  requestAnimationFrame(animate);
+  renderer.render(scene, camera);
 };
 
 animate();
