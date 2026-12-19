@@ -34,9 +34,14 @@ const camera = new THREE.PerspectiveCamera(
 
 camera.position.z = 5;
 
+// Lights
+const ambientLight = new THREE.AmbientLight("rgb(255, 255, 255)", 2);
+
+scene.add(ambientLight);
+
 // Creating mesh(3d object)
 const geometry = new THREE.BoxGeometry(1, 1, 1);
-const material = new THREE.MeshBasicMaterial({ map: texture });
+const material = new THREE.MeshStandardMaterial({ color: "orangered" });
 
 const cube = new THREE.Mesh(geometry, material);
 
@@ -71,7 +76,7 @@ const animate = () => {
 
   const elapsedTime = timer.getElapsed();
 
-  cube.rotation.y = elapsedTime;
+  // cube.rotation.y = elapsedTime;
 
   controls.update();
 
