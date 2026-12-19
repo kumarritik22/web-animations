@@ -1,5 +1,6 @@
 import "./style.css";
 import * as THREE from "three";
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 // Creating scene in three.js
 const scene = new THREE.Scene();
@@ -28,10 +29,15 @@ const canvas = document.querySelector("canvas");
 // Renderer (Projector)
 const renderer = new THREE.WebGLRenderer({ canvas });
 
+const controls = new OrbitControls( camera, renderer.domElement );
+
+controls.enableDamping = true;
+
 renderer.setSize(window.innerWidth, window.innerHeight);
 
 const animate = () => {
-  cube.rotation.y += 0.05;
+
+  controls.update();
   
   renderer.render(scene, camera);
 
