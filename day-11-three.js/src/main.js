@@ -42,6 +42,8 @@ const gltfLoader = new GLTFLoader();
 gltfLoader.load("./Soldier.glb", (gltf) => {
   const model = gltf.scene;
 
+  model.position.y = -1;
+
   scene.add(model);
 });
 
