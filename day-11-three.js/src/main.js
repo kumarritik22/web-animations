@@ -37,25 +37,25 @@ envMap.load("./envMap.hdr",
 );
 
 // Gltf Loader
-const gltfLoader = new GLTFLoader();
+// const gltfLoader = new GLTFLoader();
 
-let mixer;
+// let mixer;
 
-gltfLoader.load("./Soldier.glb", (gltf) => {
-  const model = gltf.scene;
+// gltfLoader.load("./Soldier.glb", (gltf) => {
+//   const model = gltf.scene;
 
-  model.position.y = -1;
+//   model.position.y = -1;
 
-  console.log(gltf.animations);
+//   console.log(gltf.animations);
 
-  mixer = new THREE.AnimationMixer(model);
+//   mixer = new THREE.AnimationMixer(model);
 
-  const action = mixer.clipAction(gltf.animations[1]);
+//   const action = mixer.clipAction(gltf.animations[1]);
 
-  action.play();
+//   action.play();
 
-  scene.add(model);
-});
+//   scene.add(model);
+// });
 
 // Camera
 const camera = new THREE.PerspectiveCamera(
@@ -102,7 +102,19 @@ const material = new THREE.MeshStandardMaterial({
 
 const cube = new THREE.Mesh(geometry, material);
 
-// scene.add(cube);
+scene.add(cube);
+
+// Raycaster
+const raycaster = new THREE.Raycaster();
+
+const mouse = new THREE.Vector2();
+
+window.addEventListener("mousemove", (e) => {
+  mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
+  mouse.y = (e.clientY / window.innerHeight) * 2 - 1;
+
+  console.log(mouse.x, mouse.y);
+});
 
 // Canvas (Parda)
 const canvas = document.querySelector("canvas");
@@ -135,9 +147,9 @@ const animate = () => {
 
   // cube.rotation.y = elapsedTime;
 
-  if (mixer) {
-    mixer.update(elapsedTime * 0.01);
-  }
+  // if (mixer) {
+  //   mixer.update(elapsedTime * 0.01);
+  // }
 
   controls.update();
 
