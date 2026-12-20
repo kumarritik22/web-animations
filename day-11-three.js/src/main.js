@@ -102,8 +102,6 @@ const material = new THREE.MeshStandardMaterial({
 
 const cube = new THREE.Mesh(geometry, material);
 
-scene.add(cube);
-
 // Raycaster
 const raycaster = new THREE.Raycaster();
 
@@ -111,9 +109,21 @@ const mouse = new THREE.Vector2();
 
 window.addEventListener("mousemove", (e) => {
   mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
-  mouse.y = (e.clientY / window.innerHeight) * 2 - 1;
+  mouse.y = - ((e.clientY / window.innerHeight) * 2 - 1);
 
   console.log(mouse.x, mouse.y);
+});
+
+scene.add(cube);
+
+window.addEventListener("click", () => {
+  raycaster.setFromCamera(mouse, camera);
+
+  const intersect = raycaster.intersectObject(cube);
+
+  if (intersect.length) {
+    cube.material.color.set = "green";
+  }
 });
 
 // Canvas (Parda)
