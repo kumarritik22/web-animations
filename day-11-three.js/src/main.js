@@ -31,7 +31,7 @@ envMap.load("./envMap.hdr",
   (envMap) => {
     envMap.mapping = THREE.EquirectangularReflectionMapping;
 
-    scene.background = envMap;
+    // scene.background = envMap;
     scene.environment = envMap;
   }
 );
