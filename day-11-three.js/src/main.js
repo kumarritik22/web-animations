@@ -73,7 +73,11 @@ scene.add(ambientLight);
 
 // Creating mesh(3d object)
 const geometry = new THREE.BoxGeometry(1, 1, 1);
-const material = new THREE.MeshStandardMaterial({ color: "orangered" });
+const material = new THREE.MeshStandardMaterial({ 
+  color: "orangered",
+  metalness: 1,
+  roughness: 0.01
+});
 
 const cube = new THREE.Mesh(geometry, material);
 
