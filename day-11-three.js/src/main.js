@@ -27,6 +27,15 @@ const texture = textureLoader.load(
 // RGBE Loader
 const envMap = new RGBELoader();
 
+envMap.load("./envMap.hdr", 
+  (envMap) => {
+    envMap.mapping = new THREE.EquirectangularReflectionMapping();
+
+    scene.background = envMap;
+    scene.environment = envMap;
+  }
+);
+
 // Creating camera
 const camera = new THREE.PerspectiveCamera(
   75,
