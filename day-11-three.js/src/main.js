@@ -1,7 +1,7 @@
 import "./style.css";
 import * as THREE from "three";
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-
+import { RGBELoader } from 'three/examples/jsm/Addons.js';
 
 const size = {
   width: window.innerWidth,
@@ -23,6 +23,9 @@ const texture = textureLoader.load(
   () => { console.log("Texture is loading") },
   () => { console.log("Error appeared while loading texture") },
 );
+
+// RGBE Loader
+const envMap = new RGBELoader();
 
 // Creating camera
 const camera = new THREE.PerspectiveCamera(
