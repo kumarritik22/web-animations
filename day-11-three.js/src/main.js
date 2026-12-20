@@ -1,7 +1,7 @@
 import "./style.css";
 import * as THREE from "three";
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { RGBELoader } from 'three/examples/jsm/Addons.js';
+import { GLTFLoader, RGBELoader } from 'three/examples/jsm/Addons.js';
 
 const size = {
   width: window.innerWidth,
@@ -36,7 +36,16 @@ envMap.load("./envMap.hdr",
   }
 );
 
-// Creating camera
+// Gltf Loader
+const gltfLoader = new GLTFLoader();
+
+gltfLoader.load("./Soldier.glb", (gltf) => {
+  const model = gltf.scene;
+
+  scene.add(model);
+});
+
+// Camera
 const camera = new THREE.PerspectiveCamera(
   75,
   size.width / size.height,
@@ -81,7 +90,7 @@ const material = new THREE.MeshStandardMaterial({
 
 const cube = new THREE.Mesh(geometry, material);
 
-scene.add(cube);
+// scene.add(cube);
 
 // Canvas (Parda)
 const canvas = document.querySelector("canvas");
