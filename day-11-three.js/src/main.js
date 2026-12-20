@@ -29,7 +29,7 @@ const envMap = new RGBELoader();
 
 envMap.load("./envMap.hdr", 
   (envMap) => {
-    envMap.mapping = new THREE.EquirectangularReflectionMapping();
+    envMap.mapping = THREE.EquirectangularReflectionMapping;
 
     scene.background = envMap;
     scene.environment = envMap;
@@ -51,25 +51,25 @@ const ambientLight = new THREE.AmbientLight("rgb(255, 255, 255)", 2);
 
 scene.add(ambientLight);
 
-const directionalLight = new THREE.DirectionalLight("#ffffff", 3);
+// const directionalLight = new THREE.DirectionalLight("#ffffff", 3);
 
-directionalLight.position.set(-1, 1, -2);
+// directionalLight.position.set(-1, 1, -2);
 
 // scene.add(directionalLight);
 
-const directionalLightHelper = new THREE.DirectionalLightHelper(directionalLight);
+// const directionalLightHelper = new THREE.DirectionalLightHelper(directionalLight);
 
-scene.add(directionalLightHelper);
+// scene.add(directionalLightHelper);
 
-const pointLight = new THREE.PointLight("#ffffff", 5, 2, 1);
+// const pointLight = new THREE.PointLight("#ffffff", 5, 2, 1);
 
-pointLight.position.set(0, 2, 0);
+// pointLight.position.set(0, 2, 0);
 
-scene.add(pointLight);
+// scene.add(pointLight);
 
-const pointLightHelper = new THREE.PointLightHelper(pointLight);
+// const pointLightHelper = new THREE.PointLightHelper(pointLight);
 
-scene.add(pointLightHelper);
+// scene.add(pointLightHelper);
 
 // Creating mesh(3d object)
 const geometry = new THREE.BoxGeometry(1, 1, 1);
