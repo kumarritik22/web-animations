@@ -39,10 +39,20 @@ envMap.load("./envMap.hdr",
 // Gltf Loader
 const gltfLoader = new GLTFLoader();
 
+let mixer;
+
 gltfLoader.load("./Soldier.glb", (gltf) => {
   const model = gltf.scene;
 
   model.position.y = -1;
+
+  console.log(gltf.animations);
+
+  mixer = new THREE.AnimationMixer(model);
+
+  const action = mixer.clipAction(gltf.animations[1]);
+
+  action.play();
 
   scene.add(model);
 });
@@ -124,6 +134,10 @@ const animate = () => {
   const elapsedTime = timer.getElapsed();
 
   // cube.rotation.y = elapsedTime;
+
+  if (mixer) {
+    mixer.update(elapsedTime);
+  }
 
   controls.update();
 
