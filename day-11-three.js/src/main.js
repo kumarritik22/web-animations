@@ -155,7 +155,7 @@ const animate = () => {
 
   const elapsedTime = timer.getElapsed();
 
-  // cube.rotation.y = elapsedTime;
+  cube.rotation.y = elapsedTime;
 
   // if (mixer) {
   //   mixer.update(elapsedTime * 0.01);
