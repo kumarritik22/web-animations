@@ -1,7 +1,7 @@
 import "./style.css";
 import * as THREE from "three";
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { GLTFLoader, RGBELoader } from 'three/examples/jsm/Addons.js';
+import { GLTFLoader, HDRLoader } from 'three/examples/jsm/Addons.js';
 
 const size = {
   width: window.innerWidth,
@@ -25,7 +25,7 @@ const texture = textureLoader.load(
 );
 
 // RGBE Loader
-const envMap = new RGBELoader();
+const envMap = new HDRLoader();
 
 envMap.load("./envMap.hdr", 
   (envMap) => {
