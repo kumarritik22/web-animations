@@ -58,14 +58,14 @@ envMap.load("./envMap.hdr",
 // });
 
 // Camera
-const camera = new THREE.PerspectiveCamera(
-  75,
-  size.width / size.height,
-  0.01,
-  100
-);
+// const camera = new THREE.PerspectiveCamera(
+//   75,
+//   size.width / size.height,
+//   0.01,
+//   100
+// );
 
-camera.position.z = 5;
+// camera.position.z = 5;
 
 // Lights
 // const ambientLight = new THREE.AmbientLight("rgb(255, 255, 255)", 2);
