@@ -58,12 +58,12 @@ envMap.load("./envMap.hdr",
 // });
 
 // Camera
-// const camera = new THREE.PerspectiveCamera(
-//   75,
-//   size.width / size.height,
-//   0.01,
-//   100
-// );
+const camera = new THREE.PerspectiveCamera(
+  75,
+  size.width / size.height,
+  0.01,
+  100
+);
 
 // camera.position.z = 5;
 
