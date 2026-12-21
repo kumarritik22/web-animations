@@ -65,7 +65,7 @@ const camera = new THREE.PerspectiveCamera(
   100
 );
 
-// camera.position.z = 5;
+camera.position.z = 5;
 
 // Lights
 // const ambientLight = new THREE.AmbientLight("rgb(255, 255, 255)", 2);
