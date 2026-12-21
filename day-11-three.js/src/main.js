@@ -157,9 +157,9 @@ const animate = () => {
 
   // cube.rotation.y = elapsedTime;
 
-  if (mixer) {
-    mixer.update(elapsedTime * 0.01);
-  }
+  // if (mixer) {
+  //   mixer.update(elapsedTime * 0.01);
+  // }
 
   controls.update();
 
