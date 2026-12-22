@@ -1,4 +1,4 @@
-import { useGLTF, useTexture } from '@react-three/drei';
+import { Environment, useGLTF, useTexture } from '@react-three/drei';
 import { useFrame } from '@react-three/fiber';
 import { useRef } from 'react';
 
@@ -19,18 +19,20 @@ const Experience = () => {
 
     const { scene } = useGLTF("./robot.glb");
 
+    const handleClick = () => {
+        cubeRef.current.material.color.set("skyblue");
+    }
+
   return (
     <>
-        {/* <mesh ref={cubeRef}>
+        <mesh onClick={handleClick} ref={cubeRef}>
             <boxGeometry />
-            <meshBasicMaterial map={texture2} />
-        </mesh> */}
+            <meshStandardMaterial color={"red"} roughness={0.01} metalness={1} />
+        </mesh>
 
-        <ambientLight intensity={3} color={"#ffffff"} />
-
-        <primitive object={scene} position={[ 0, -2, 0 ]} />
+        <Environment files={"./envMap.hdr"} />
     </>
   )
 }
 
-export default Experience
+export default Experience;
