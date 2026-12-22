@@ -1,4 +1,4 @@
-import { Environment, useGLTF, useTexture } from '@react-three/drei';
+import { Environment, Instance, Instances, useGLTF, useTexture } from '@react-three/drei';
 import { useFrame } from '@react-three/fiber';
 import { useRef } from 'react';
 
@@ -10,8 +10,9 @@ const Experience = () => {
         // cubeRef.current.rotation.y += delta;
     });
 
-    const { texture, texture2 } = useTexture(
+    const { texture, texture2, matcap } = useTexture(
         {
+            matcap: "./matcap.png",
             texture: "./favicon.svg",
             texture2: "./src/assets/hero.png"
         }
@@ -25,12 +26,23 @@ const Experience = () => {
 
   return (
     <>
-        <mesh onClick={handleClick} ref={cubeRef}>
+        <Instances>
             <boxGeometry />
-            <meshStandardMaterial color={"red"} roughness={0.01} metalness={1} />
-        </mesh>
-
-        <Environment files={"./envMap.hdr"} />
+            <meshMatcapMaterial matcap={matcap} />
+            { Array.from({ length: 300 }).map((_, id) => {
+                return (
+                    <Instance 
+                        key={id}
+                        position={[ 
+                            Math.random() * 50 - 25,
+                            Math.random() * 10 - 5, 
+                            Math.random() * 50 - 25 
+                        ]}
+                        scale={Math.random() + 0.25}
+                    />
+                )
+            })}
+        </Instances>
     </>
   )
 }
