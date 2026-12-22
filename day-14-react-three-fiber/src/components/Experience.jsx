@@ -11,9 +11,9 @@ const Experience = () => {
   return (
     <>
         <Instances>
-            <boxGeometry />
+            <icosahedronGeometry args={[0.2, 0]} />
             <meshMatcapMaterial matcap={matcap} />
-            { Array.from({ length: 300 }).map((_, id) => {
+            { Array.from({ length: 5000 }).map((_, id) => {
                 return (
                     <Instance 
                         key={id}
