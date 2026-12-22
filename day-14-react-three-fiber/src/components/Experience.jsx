@@ -3,11 +3,17 @@ import React from 'react'
 const Experience = () => {
   return (
     <>
-        <mesh>
-            {/* <boxGeometry args={[3, 3, 3]} /> */}
-            <torusGeometry args={[ 10, 3, 16, 100 ]} />
-            <meshBasicMaterial color={"red"} />
-        </mesh>  
+        <group position={[ 0, 1, 0 ]}>
+            <mesh position={[ -2, 0, 0 ]}>
+                <boxGeometry />
+                <meshBasicMaterial color={"red"} />
+            </mesh>
+
+            <mesh position={[ 2, 0, 0 ]}>
+                <boxGeometry />
+                <meshBasicMaterial color={"skyblue"} />
+            </mesh>
+        </group>
     </>
   )
 }
