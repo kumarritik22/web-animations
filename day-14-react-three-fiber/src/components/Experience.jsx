@@ -1,28 +1,12 @@
-import { Environment, Instance, Instances, useGLTF, useTexture } from '@react-three/drei';
-import { useFrame } from '@react-three/fiber';
-import { useRef } from 'react';
+import { Instance, Instances, useTexture } from '@react-three/drei';
 
 const Experience = () => {
 
-    const cubeRef = useRef(null);
-
-    useFrame((state, delta) => {
-        // cubeRef.current.rotation.y += delta;
-    });
-
-    const { texture, texture2, matcap } = useTexture(
+    const { matcap } = useTexture(
         {
-            matcap: "./matcap.png",
-            texture: "./favicon.svg",
-            texture2: "./src/assets/hero.png"
+            matcap: "./matcap.png"
         }
     );
-
-    const { scene } = useGLTF("./robot.glb");
-
-    const handleClick = () => {
-        cubeRef.current.material.color.set("skyblue");
-    }
 
   return (
     <>
