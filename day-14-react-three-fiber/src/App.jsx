@@ -4,9 +4,11 @@ import Experience from "./components/Experience.jsx";
 const App = () => {
   return (
     <>
-      <Canvas>
-        <Experience />
-      </Canvas>
+      <div className="parent h-screen w-full">
+        <Canvas>
+          <Experience />
+        </Canvas>
+      </div>
     </>
   )
 }

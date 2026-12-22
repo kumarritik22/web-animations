@@ -2,9 +2,12 @@ import React from 'react'
 
 const Experience = () => {
   return (
-    <div>
-      Experience
-    </div>
+    <>
+        <mesh>
+            <boxGeometry />
+            <meshBasicMaterial color={"orangered"} />
+        </mesh>  
+    </>
   )
 }
 
