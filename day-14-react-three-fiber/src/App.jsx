@@ -6,7 +6,7 @@ const App = () => {
   return (
     <>
       <div className="parent h-screen w-full bg-[#111]">
-        <Canvas>
+        <Canvas camera={{ position: [ 0, 10, 0 ] }}>
           <OrbitControls />
           <Experience />
         </Canvas>
