@@ -1,6 +1,6 @@
-import { useFrame, useLoader } from '@react-three/fiber';
+import { useTexture } from '@react-three/drei';
+import { useFrame } from '@react-three/fiber';
 import { useRef } from 'react';
-import * as THREE from "three";
 
 const Experience = () => {
 
@@ -10,13 +10,18 @@ const Experience = () => {
         cubeRef.current.rotation.y += delta;
     });
 
-    const texture = useLoader(THREE.TextureLoader, "https://images.unsplash.com/photo-1764462752458-3d07cfc92fb0?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D");
+    const { texture, texture2 } = useTexture(
+        {
+            texture: "./favicon.svg",
+            texture2: "./src/assets/hero.png"
+        }
+    );
 
   return (
     <>
         <mesh ref={cubeRef}>
             <boxGeometry />
-            <meshBasicMaterial map={texture} />
+            <meshBasicMaterial map={texture2} />
         </mesh>
     </>
   )
