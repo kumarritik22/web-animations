@@ -1,4 +1,4 @@
-import { useTexture } from '@react-three/drei';
+import { useGLTF, useTexture } from '@react-three/drei';
 import { useFrame } from '@react-three/fiber';
 import { useRef } from 'react';
 
@@ -7,7 +7,7 @@ const Experience = () => {
     const cubeRef = useRef(null);
 
     useFrame((state, delta) => {
-        cubeRef.current.rotation.y += delta;
+        // cubeRef.current.rotation.y += delta;
     });
 
     const { texture, texture2 } = useTexture(
@@ -17,12 +17,18 @@ const Experience = () => {
         }
     );
 
+    const { scene } = useGLTF("./robot.glb");
+
   return (
     <>
-        <mesh ref={cubeRef}>
+        {/* <mesh ref={cubeRef}>
             <boxGeometry />
             <meshBasicMaterial map={texture2} />
-        </mesh>
+        </mesh> */}
+
+        <ambientLight intensity={3} color={"#ffffff"} />
+
+        <primitive object={scene} position={[ 0, -2, 0 ]} />
     </>
   )
 }
