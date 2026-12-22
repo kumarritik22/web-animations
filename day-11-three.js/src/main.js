@@ -122,7 +122,7 @@ window.addEventListener("click", () => {
   const intersect = raycaster.intersectObject(cube);
 
   if (intersect.length) {
-    cube.material.color.set = "green";
+    cube.material.color.set("green");
   }
 });
 
