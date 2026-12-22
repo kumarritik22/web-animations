@@ -1,8 +1,13 @@
+import { Canvas } from "@react-three/fiber";
+import Experience from "./components/Experience.jsx";
+
 const App = () => {
   return (
-    <div>
-      Welcome to R3F
-    </div>
+    <>
+      <Canvas>
+        <Experience />
+      </Canvas>
+    </>
   )
 }
 
