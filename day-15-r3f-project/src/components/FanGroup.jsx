@@ -1,11 +1,12 @@
 import { useControls } from "leva";
-import { useMemo } from "react";
+import { useMemo, useRef } from "react";
 import { images } from "../data/images.js";
 import ImagePlane from "./ImagePlane.jsx";
+import { useFrame } from "@react-three/fiber";
 
 const FanGroup = () => {
 
-  const { numPlanes, spreadAngle, planeWidth, planeHeight, positionY } = useControls("Book Fan Controls", {
+  const { numPlanes, spreadAngle, planeWidth, planeHeight, positionY, rotationYSpeed } = useControls("Book Fan Controls", {
     numPlanes: {
       value: 6, 
       min: 2, 
@@ -41,6 +42,13 @@ const FanGroup = () => {
       step: 0.05,
       label: "Y Position"
     },
+    rotationYSpeed: {
+      value: 0.5,
+      min: -0.8,
+      max: 0.8,
+      step: 0.05,
+      label: "Rotation Speed"
+    },
   });
 
   const planes = useMemo(() => {
@@ -60,8 +68,14 @@ const FanGroup = () => {
     });
   }, [numPlanes, spreadAngle]);
 
+  const groupRef = useRef();
+
+  useFrame((state, delta) => {
+    groupRef.current.rotation.y += delta;
+  });
+
   return (
-    <group position={[0, positionY, 0]}>
+    <group ref={groupRef} position={[0, positionY, 0]}>
       {planes.map((plane) => (
         <ImagePlane
           key={plane.key}
