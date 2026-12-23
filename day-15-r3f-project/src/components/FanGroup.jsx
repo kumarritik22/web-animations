@@ -5,7 +5,7 @@ import ImagePlane from "./ImagePlane.jsx";
 
 const FanGroup = () => {
 
-  const { numPlanes, spreadAngle, plainWidth, plainHeight, positionY } = useControls("Book Fan Controls", {
+  const { numPlanes, spreadAngle, planeWidth, planeHeight, positionY } = useControls("Book Fan Controls", {
     numPlanes: {
       value: 6, 
       min: 2, 
@@ -20,14 +20,14 @@ const FanGroup = () => {
       step: 1,
       label: "Spread Angle"
     },
-    plainWidth: {
+    planeWidth: {
       value: 2.5,
       min: 0.4,
       max: 6,
       step: 0.05,
       label: "Plane Width"
     },
-    plainHeight: {
+    planeHeight: {
       value: 2.5,
       min: 0.4,
       max: 8,
@@ -76,4 +76,4 @@ const FanGroup = () => {
   )
 }
 
-export default FanGroup
+export default FanGroup;
