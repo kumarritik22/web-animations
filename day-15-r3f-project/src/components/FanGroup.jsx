@@ -71,7 +71,7 @@ const FanGroup = () => {
   const groupRef = useRef();
 
   useFrame((state, delta) => {
-    groupRef.current.rotation.y += delta;
+    groupRef.current.rotation.y += delta * rotationYSpeed;
   });
 
   return (
