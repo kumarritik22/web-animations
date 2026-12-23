@@ -8,7 +8,7 @@ const FanGroup = () => {
 
   const { numPlanes, spreadAngle, planeWidth, planeHeight, positionY, rotationYSpeed } = useControls("Book Fan Controls", {
     numPlanes: {
-      value: 6, 
+      value: 19, 
       min: 2, 
       max: 40,
       step: 1,
@@ -22,21 +22,21 @@ const FanGroup = () => {
       label: "Spread Angle"
     },
     planeWidth: {
-      value: 2.5,
+      value: 1.5,
       min: 0.4,
       max: 6,
       step: 0.05,
       label: "Plane Width"
     },
     planeHeight: {
-      value: 2.5,
+      value: 2.25,
       min: 0.4,
       max: 8,
       step: 0.05,
       label: "Plane Height"
     },
     positionY: {
-      value: -1.5,
+      value: -1.15,
       min: -6,
       max: 6,
       step: 0.05,
