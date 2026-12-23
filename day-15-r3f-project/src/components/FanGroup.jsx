@@ -60,7 +60,18 @@ const FanGroup = () => {
   }, [numPlanes, spreadAngle]);
 
   return (
-    <div></div>
+    <group>
+      {planes.map((plane) => (
+        <ImagePlane
+          key={plane.key}
+          url={plane.url}
+          position={plane.position}
+          rotation={plane.rotation}
+          planeWidth={planeWidth}
+          planeHeight={planeHeight} 
+        />
+      ))}
+    </group>
   )
 }
 
