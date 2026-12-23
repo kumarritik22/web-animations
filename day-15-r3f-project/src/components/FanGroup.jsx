@@ -14,9 +14,9 @@ const FanGroup = () => {
       label: "No. of Planes"
     },
     spreadAngle: {
-      value: 120,
+      value: 360,
       min: 20,
-      max: 320,
+      max: 360,
       step: 1,
       label: "Spread Angle"
     },
@@ -61,7 +61,7 @@ const FanGroup = () => {
   }, [numPlanes, spreadAngle]);
 
   return (
-    <group>
+    <group position={[0, positionY, 0]}>
       {planes.map((plane) => (
         <ImagePlane
           key={plane.key}
