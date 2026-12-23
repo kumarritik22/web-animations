@@ -1,4 +1,6 @@
 import { useControls } from "leva";
+import { useMemo } from "react";
+import { images } from "../data/images.js";
 
 const FanGroup = () => {
 
@@ -39,6 +41,23 @@ const FanGroup = () => {
       label: "Y Position"
     },
   });
+
+  const planes = useMemo(() => {
+    const count = numPlanes;
+    const totalArcRad = (spreadAngle * Math.PI) / 180;
+    const step = totalArcRad / (count - 1);
+    const startingAngle = - totalArcRad / 2;
+
+    return Array.from({ length: count }, (_, i) => {
+      const angle = startingAngle + (i * step);
+      return {
+        key: i,
+        url: images[i % images.length],
+        position: [0, 0, 0],
+        rotation: [0, angle, 0]
+      };
+    });
+  }, [numPlanes, spreadAngle]);
 
   return (
     <div></div>
