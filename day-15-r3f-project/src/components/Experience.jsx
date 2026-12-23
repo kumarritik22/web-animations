@@ -3,7 +3,10 @@ import React from 'react'
 const Experience = () => {
   return (
     <>
-        Experience
+      <mesh>
+        <boxGeometry />
+        <meshBasicMaterial color={"red"} />
+      </mesh>
     </>
   )
 }
