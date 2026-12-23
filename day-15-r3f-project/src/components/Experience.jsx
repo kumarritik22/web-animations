@@ -1,4 +1,5 @@
 import { useControls } from "leva";
+import FanGroup from "./FanGroup";
 
 const Experience = () => {
 
@@ -9,10 +10,7 @@ const Experience = () => {
 
   return (
     <>
-      <mesh position={[ x, y, 0 ]}>
-        <boxGeometry />
-        <meshBasicMaterial color={"red"} />
-      </mesh>
+      <FanGroup />
     </>
   )
 }
