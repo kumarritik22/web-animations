@@ -1,5 +1,5 @@
 import { useControls } from "leva";
-import FanGroup from "./FanGroup";
+import FanGroup from "./FanGroup.jsx";
 
 const Experience = () => {
 

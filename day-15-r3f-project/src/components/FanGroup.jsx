@@ -1,6 +1,7 @@
 import { useControls } from "leva";
 import { useMemo } from "react";
 import { images } from "../data/images.js";
+import ImagePlane from "./ImagePlane.jsx";
 
 const FanGroup = () => {
 
