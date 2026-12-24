@@ -5,7 +5,7 @@ export const images = [
     "Assets/Abhimanyu.jpg",
     "Assets/Karna.jpg",
     "Assets/Karna 2.jpg",
-    
+    "Assets/Dronacharya.jpg",
     "Assets/Uttra.jpg",
     "Assets/Ashwathamma.jpg", 
 ];
