@@ -97,7 +97,9 @@ const geometry = new THREE.PlaneGeometry(1, 1);
 const material = new THREE.ShaderMaterial({ 
   vertexShader: `
     void main() {
-      gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      vec3 pos = position;
+      pos.z += pos.y;
+      gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);
     }
   `,
   fragmentShader: `
@@ -105,6 +107,8 @@ const material = new THREE.ShaderMaterial({
       gl_FragColor = vec4(1.0, 0.0, 0.0, 1.0);
     }
   `,
+
+  wireframe: true,
   side: THREE.DoubleSide,
 });
 
