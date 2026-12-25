@@ -94,10 +94,17 @@ camera.position.z = 5;
 
 // Creating mesh(3d object)
 const geometry = new THREE.BoxGeometry(1, 1, 1);
-const material = new THREE.MeshStandardMaterial({ 
-  color: "orangered",
-  metalness: 1,
-  roughness: 0.01
+const material = new THREE.ShaderMaterial({ 
+  vertexShader: `
+    void main() {
+      gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+    }
+  `,
+  fragmentShader: `
+    void main() {
+      gl_FragColor = vec4(0.0, 1.0, 0.0, 1.0);
+    }
+  `,
 });
 
 const cube = new THREE.Mesh(geometry, material);
