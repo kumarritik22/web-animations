@@ -13,28 +13,6 @@ const scene = new THREE.Scene();
 // Timer
 const timer = new THREE.Timer();
 
-// Texture Loader
-// const textureLoader = new THREE.TextureLoader();
-
-// const texture = textureLoader.load(
-//   "./jatayu.png",
-//   () => { console.log("Texture loaded") },
-//   () => { console.log("Texture is loading") },
-//   () => { console.log("Error appeared while loading texture") },
-// );
-
-// RGBE Loader
-// const envMap = new HDRLoader();
-
-// envMap.load("./envMap.hdr", 
-//   (envMap) => {
-//     envMap.mapping = THREE.EquirectangularReflectionMapping;
-
-//     // scene.background = envMap;
-//     scene.environment = envMap;
-//   }
-// );
-
 // Camera
 const camera = new THREE.PerspectiveCamera(
   75,
