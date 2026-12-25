@@ -8,9 +8,9 @@ const FanGroup = () => {
 
   const { numPlanes, spreadAngle, planeWidth, planeHeight, positionY, rotationYSpeed } = useControls("Book Fan Controls", {
     numPlanes: {
-      value: 19, 
+      value: 18, 
       min: 2, 
-      max: 40,
+      max: 36,
       step: 1,
       label: "No. of Planes"
     },
@@ -54,7 +54,7 @@ const FanGroup = () => {
   const planes = useMemo(() => {
     const count = numPlanes;
     const totalArcRad = (spreadAngle * Math.PI) / 180;
-    const step = totalArcRad / (count - 1);
+    const step = totalArcRad / (spreadAngle === 360 ? count : count - 1);
     const startingAngle = - totalArcRad / 2;
 
     return Array.from({ length: count }, (_, i) => {
