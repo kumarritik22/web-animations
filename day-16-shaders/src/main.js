@@ -93,12 +93,12 @@ camera.position.z = 5;
 // scene.add(pointLightHelper);
 
 // Creating mesh(3d object)
-const geometry = new THREE.PlaneGeometry(1, 1);
+const geometry = new THREE.PlaneGeometry(1, 1, 32, 32);
 const material = new THREE.ShaderMaterial({ 
   vertexShader: `
     void main() {
       vec3 pos = position;
-      pos.z += pos.y;
+      pos.z += sin(pos.x * 20.0 + 1.57);
       gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);
     }
   `,
