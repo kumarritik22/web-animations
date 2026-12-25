@@ -15,26 +15,26 @@ const scene = new THREE.Scene();
 const timer = new THREE.Timer();
 
 // Texture Loader
-const textureLoader = new THREE.TextureLoader();
+// const textureLoader = new THREE.TextureLoader();
 
-const texture = textureLoader.load(
-  "./jatayu.png",
-  () => { console.log("Texture loaded") },
-  () => { console.log("Texture is loading") },
-  () => { console.log("Error appeared while loading texture") },
-);
+// const texture = textureLoader.load(
+//   "./jatayu.png",
+//   () => { console.log("Texture loaded") },
+//   () => { console.log("Texture is loading") },
+//   () => { console.log("Error appeared while loading texture") },
+// );
 
 // RGBE Loader
-const envMap = new HDRLoader();
+// const envMap = new HDRLoader();
 
-envMap.load("./envMap.hdr", 
-  (envMap) => {
-    envMap.mapping = THREE.EquirectangularReflectionMapping;
+// envMap.load("./envMap.hdr", 
+//   (envMap) => {
+//     envMap.mapping = THREE.EquirectangularReflectionMapping;
 
-    // scene.background = envMap;
-    scene.environment = envMap;
-  }
-);
+//     // scene.background = envMap;
+//     scene.environment = envMap;
+//   }
+// );
 
 // Gltf Loader
 // const gltfLoader = new GLTFLoader();
@@ -111,7 +111,7 @@ window.addEventListener("mousemove", (e) => {
   mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
   mouse.y = - ((e.clientY / window.innerHeight) * 2 - 1);
 
-  console.log(mouse.x, mouse.y);
+  // console.log(mouse.x, mouse.y);
 });
 
 scene.add(cube);
