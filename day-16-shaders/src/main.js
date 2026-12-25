@@ -93,7 +93,7 @@ camera.position.z = 5;
 // scene.add(pointLightHelper);
 
 // Creating mesh(3d object)
-const geometry = new THREE.BoxGeometry(1, 1, 1);
+const geometry = new THREE.PlaneGeometry(1, 1);
 const material = new THREE.ShaderMaterial({ 
   vertexShader: `
     void main() {
@@ -102,9 +102,10 @@ const material = new THREE.ShaderMaterial({
   `,
   fragmentShader: `
     void main() {
-      gl_FragColor = vec4(0.0, 1.0, 0.0, 1.0);
+      gl_FragColor = vec4(1.0, 0.0, 0.0, 1.0);
     }
   `,
+  side: THREE.DoubleSide,
 });
 
 const cube = new THREE.Mesh(geometry, material);
