@@ -1,1 +1,169 @@
-import './style.css'
+import "./style.css";
+import * as THREE from "three";
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { HDRLoader } from 'three/examples/jsm/Addons.js';
+
+const size = {
+  width: window.innerWidth,
+  height: window.innerHeight
+};
+
+// Creating scene
+const scene = new THREE.Scene();
+
+// Timer
+const timer = new THREE.Timer();
+
+// Texture Loader
+const textureLoader = new THREE.TextureLoader();
+
+const texture = textureLoader.load(
+  "./jatayu.png",
+  () => { console.log("Texture loaded") },
+  () => { console.log("Texture is loading") },
+  () => { console.log("Error appeared while loading texture") },
+);
+
+// RGBE Loader
+const envMap = new HDRLoader();
+
+envMap.load("./envMap.hdr", 
+  (envMap) => {
+    envMap.mapping = THREE.EquirectangularReflectionMapping;
+
+    // scene.background = envMap;
+    scene.environment = envMap;
+  }
+);
+
+// Gltf Loader
+// const gltfLoader = new GLTFLoader();
+
+// let mixer;
+
+// gltfLoader.load("./Soldier.glb", (gltf) => {
+//   const model = gltf.scene;
+
+//   model.position.y = -1;
+
+//   console.log(gltf.animations);
+
+//   mixer = new THREE.AnimationMixer(model);
+
+//   const action = mixer.clipAction(gltf.animations[1]);
+
+//   action.play();
+
+//   scene.add(model);
+// });
+
+// Camera
+const camera = new THREE.PerspectiveCamera(
+  75,
+  size.width / size.height,
+  0.01,
+  100
+);
+
+camera.position.z = 5;
+
+// Lights
+// const ambientLight = new THREE.AmbientLight("rgb(255, 255, 255)", 2);
+
+// scene.add(ambientLight);
+
+// const directionalLight = new THREE.DirectionalLight("#ffffff", 3);
+
+// directionalLight.position.set(-1, 1, -2);
+
+// scene.add(directionalLight);
+
+// const directionalLightHelper = new THREE.DirectionalLightHelper(directionalLight);
+
+// scene.add(directionalLightHelper);
+
+// const pointLight = new THREE.PointLight("#ffffff", 5, 2, 1);
+
+// pointLight.position.set(0, 2, 0);
+
+// scene.add(pointLight);
+
+// const pointLightHelper = new THREE.PointLightHelper(pointLight);
+
+// scene.add(pointLightHelper);
+
+// Creating mesh(3d object)
+const geometry = new THREE.BoxGeometry(1, 1, 1);
+const material = new THREE.MeshStandardMaterial({ 
+  color: "orangered",
+  metalness: 1,
+  roughness: 0.01
+});
+
+const cube = new THREE.Mesh(geometry, material);
+
+// Raycaster
+const raycaster = new THREE.Raycaster();
+
+const mouse = new THREE.Vector2();
+
+window.addEventListener("mousemove", (e) => {
+  mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
+  mouse.y = - ((e.clientY / window.innerHeight) * 2 - 1);
+
+  console.log(mouse.x, mouse.y);
+});
+
+scene.add(cube);
+
+window.addEventListener("click", () => {
+  raycaster.setFromCamera(mouse, camera);
+
+  const intersect = raycaster.intersectObject(cube);
+
+  if (intersect.length) {
+    cube.material.color.set("green");
+  }
+});
+
+// Canvas (Parda)
+const canvas = document.querySelector("canvas");
+
+// Renderer (Projector)
+const renderer = new THREE.WebGLRenderer({ canvas });
+
+const controls = new OrbitControls( camera, renderer.domElement );
+
+controls.enableDamping = true;
+
+renderer.setSize(size.width, size.height);
+
+window.addEventListener("resize", () => {
+  size.width = window.innerWidth,
+  size.height = window.innerHeight,
+
+  camera.aspect = size.width / size.height;
+  camera.updateProjectionMatrix();
+
+  renderer.setSize(size.width, size.height);
+});
+
+const animate = () => {
+  requestAnimationFrame(animate);
+
+  timer.update();
+
+  const elapsedTime = timer.getElapsed();
+
+  // cube.rotation.y = elapsedTime;
+
+  // if (mixer) {
+  //   mixer.update(elapsedTime * 0.01);
+  // }
+
+  controls.update();
+
+  renderer.render(scene, camera);
+};
+
+animate();
