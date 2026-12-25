@@ -1,7 +1,6 @@
 import "./style.css";
 import * as THREE from "three";
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { HDRLoader } from 'three/examples/jsm/Addons.js';
 
 const size = {
   width: window.innerWidth,
@@ -35,27 +34,6 @@ const timer = new THREE.Timer();
 //     scene.environment = envMap;
 //   }
 // );
-
-// Gltf Loader
-// const gltfLoader = new GLTFLoader();
-
-// let mixer;
-
-// gltfLoader.load("./Soldier.glb", (gltf) => {
-//   const model = gltf.scene;
-
-//   model.position.y = -1;
-
-//   console.log(gltf.animations);
-
-//   mixer = new THREE.AnimationMixer(model);
-
-//   const action = mixer.clipAction(gltf.animations[1]);
-
-//   action.play();
-
-//   scene.add(model);
-// });
 
 // Camera
 const camera = new THREE.PerspectiveCamera(
