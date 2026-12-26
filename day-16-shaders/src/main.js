@@ -101,6 +101,8 @@ const material = new THREE.ShaderMaterial({
 
       float ripple = sin(uProgress * 3.14) * 0.05;
 
+      float gradient = dot(uv - 0.5 * dir) + 0.5;
+
       vec2 uv = vUv;
       vec2 uvA = uv - dir * ripple;
       vec2 uvB = uv + dir * ripple;
