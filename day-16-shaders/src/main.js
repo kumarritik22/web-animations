@@ -1,7 +1,7 @@
 import "./style.css";
 import * as THREE from "three";
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { HDRLoader } from "three/examples/jsm/Addons.js";
+import { gsap } from "gsap";
 
 const size = {
   width: window.innerWidth,
@@ -24,12 +24,7 @@ const texture = textureLoader.load(
   () => { console.log("Error appeared while loading texture") },
 );
 
-const texture2 = textureLoader.load(
-  "./jatayu1.png",
-  () => { console.log("Texture loaded") },
-  () => { console.log("Texture is loading") },
-  () => { console.log("Error appeared while loading texture") },
-);
+const texture2 = textureLoader.load("./jatayu1.png");
 
 // RGBE Loader
 // const envMap = new HDRLoader();
@@ -98,6 +93,7 @@ const material = new THREE.ShaderMaterial({
     varying vec2 vUv;
     uniform sampler2D uTexA;
     uniform sampler2D uTexB;
+    uniform float uProgress;
 
     void main() {
       vec2 uv = vUv;
@@ -105,13 +101,16 @@ const material = new THREE.ShaderMaterial({
         vec4 colorA = texture2D(uTexA, uv);
         vec4 colorB = texture2D(uTexB, uv);
 
-        gl_FragColor = colorB;
+        vec4 finalColor = mix(colorA, colorB, uProgress);
+
+        gl_FragColor = finalColor;
     }
   `,
   uniforms: {
     uTime: { value: 0 },
     uTexA: { value: texture },
     uTexB: { value: texture2 },
+    uProgress: { value: 0.0 },
   },
   
   side: THREE.DoubleSide,
@@ -138,10 +137,15 @@ window.addEventListener("click", () => {
 
   const intersect = raycaster.intersectObject(cube);
 
-  if (intersect.length) {
-    cube.material.color.set("green");
+  if (intersect.length > 0) {
+    gsap.to(material.uniforms.uProgress, {
+      value: 1.0,
+      duration: 1.6,
+      ease: "power3.out",
+    });
   }
 });
+
 
 // Canvas (Parda)
 const canvas = document.querySelector("canvas");
