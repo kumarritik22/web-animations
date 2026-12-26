@@ -36,31 +36,6 @@ const camera = new THREE.PerspectiveCamera(
 
 camera.position.z = 5;
 
-// Lights
-// const ambientLight = new THREE.AmbientLight("rgb(255, 255, 255)", 2);
-
-// scene.add(ambientLight);
-
-// const directionalLight = new THREE.DirectionalLight("#ffffff", 3);
-
-// directionalLight.position.set(-1, 1, -2);
-
-// scene.add(directionalLight);
-
-// const directionalLightHelper = new THREE.DirectionalLightHelper(directionalLight);
-
-// scene.add(directionalLightHelper);
-
-// const pointLight = new THREE.PointLight("#ffffff", 5, 2, 1);
-
-// pointLight.position.set(0, 2, 0);
-
-// scene.add(pointLight);
-
-// const pointLightHelper = new THREE.PointLightHelper(pointLight);
-
-// scene.add(pointLightHelper);
-
 // Creating mesh(3d object)
 const geometry = new THREE.PlaneGeometry(1, 1, 32, 32);
 const material = new THREE.ShaderMaterial({ 
@@ -163,8 +138,6 @@ const mouse = new THREE.Vector2();
 window.addEventListener("mousemove", (e) => {
   mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
   mouse.y = - ((e.clientY / window.innerHeight) * 2 - 1);
-
-  // console.log(mouse.x, mouse.y);
 });
 
 scene.add(cube);
