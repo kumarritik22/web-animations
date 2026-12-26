@@ -99,7 +99,7 @@ const material = new THREE.ShaderMaterial({
 
       vec2 dir = normalize(vec2(0.0, 1.0));
 
-      float ripple = sin(uProgress * 3.14);
+      float ripple = sin(uProgress * 3.14) * 0.05;
 
       vec2 uv = vUv;
       vec2 uvA = uv - dir * ripple;
