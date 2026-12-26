@@ -1,6 +1,7 @@
 import "./style.css";
 import * as THREE from "three";
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { HDRLoader } from "three/examples/jsm/Addons.js";
 
 const size = {
   width: window.innerWidth,
@@ -12,6 +13,28 @@ const scene = new THREE.Scene();
 
 // Timer
 const timer = new THREE.Timer();
+
+// Texture Loader
+const textureLoader = new THREE.TextureLoader();
+
+const texture = textureLoader.load(
+  "./jatayu.png",
+  () => { console.log("Texture loaded") },
+  () => { console.log("Texture is loading") },
+  () => { console.log("Error appeared while loading texture") },
+);
+
+// RGBE Loader
+// const envMap = new HDRLoader();
+
+// envMap.load("./envMap.hdr", 
+//   (envMap) => {
+//     envMap.mapping = THREE.EquirectangularReflectionMapping;
+
+//     // scene.background = envMap;
+//     scene.environment = envMap;
+//   }
+// );
 
 // Camera
 const camera = new THREE.PerspectiveCamera(
@@ -66,13 +89,17 @@ const material = new THREE.ShaderMaterial({
   fragmentShader: `
 
     varying vec2 vUv;
+    uniform sampler2D uTexA;
 
     void main() {
-      gl_FragColor = vec4(vUv, 0.0, 1.0);
+      vec2 uv = vUv;
+        vec4 colorA = texture2D(uTexA, uv);
+        gl_FragColor = colorA;
     }
   `,
   uniforms: {
-    uTime: { value: 0 }
+    uTime: { value: 0 },
+    uTexA: { value: texture },
   },
   
   side: THREE.DoubleSide,
