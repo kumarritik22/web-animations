@@ -24,6 +24,13 @@ const texture = textureLoader.load(
   () => { console.log("Error appeared while loading texture") },
 );
 
+const texture2 = textureLoader.load(
+  "./jatayu1.png",
+  () => { console.log("Texture loaded") },
+  () => { console.log("Texture is loading") },
+  () => { console.log("Error appeared while loading texture") },
+);
+
 // RGBE Loader
 // const envMap = new HDRLoader();
 
@@ -90,16 +97,21 @@ const material = new THREE.ShaderMaterial({
 
     varying vec2 vUv;
     uniform sampler2D uTexA;
+    uniform sampler2D uTexB;
 
     void main() {
       vec2 uv = vUv;
+
         vec4 colorA = texture2D(uTexA, uv);
-        gl_FragColor = colorA;
+        vec4 colorB = texture2D(uTexB, uv);
+
+        gl_FragColor = colorB;
     }
   `,
   uniforms: {
     uTime: { value: 0 },
     uTexA: { value: texture },
+    uTexB: { value: texture2 },
   },
   
   side: THREE.DoubleSide,
