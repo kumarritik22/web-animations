@@ -97,20 +97,27 @@ const material = new THREE.ShaderMaterial({
 
     void main() {
 
+      vec2 uv = vUv;
+
       vec2 dir = normalize(vec2(0.0, 1.0));
 
       float ripple = sin(uProgress * 3.14) * 0.05;
 
-      float gradient = dot(uv - 0.5 * dir) + 0.5;
+      float gradient = dot(uv - 0.5, dir) + 0.5;
 
-      vec2 uv = vUv;
+      float edge = 0.15;
+
+      float sweep = uProgress * (1.0 + edge * 2.0) - edge;
+
+      float mixer = smoothstep(gradient - edge, gradient + edge, sweep);
+
       vec2 uvA = uv - dir * ripple;
       vec2 uvB = uv + dir * ripple;
 
       vec4 colorA = texture2D(uTexA, uvA);
       vec4 colorB = texture2D(uTexB, uvB);
 
-      vec4 finalColor = mix(colorA, colorB, uProgress);
+      vec4 finalColor = mix(colorA, colorB, mixer);
 
       gl_FragColor = finalColor;
     }
