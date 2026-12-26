@@ -26,18 +26,6 @@ const texture = textureLoader.load(
 
 const texture2 = textureLoader.load("./jatayu1.png");
 
-// RGBE Loader
-// const envMap = new HDRLoader();
-
-// envMap.load("./envMap.hdr", 
-//   (envMap) => {
-//     envMap.mapping = THREE.EquirectangularReflectionMapping;
-
-//     // scene.background = envMap;
-//     scene.environment = envMap;
-//   }
-// );
-
 // Camera
 const camera = new THREE.PerspectiveCamera(
   75,
@@ -138,7 +126,7 @@ const material = new THREE.ShaderMaterial({
 
       float localGradient = gradient + n;
 
-      float edge = 0.15;
+      float edge = 0.075;
 
       float sweep = uProgress * (1.0 + edge * 2.0) - edge;
 
