@@ -37,7 +37,7 @@ const camera = new THREE.PerspectiveCamera(
 camera.position.z = 5;
 
 // Creating mesh(3d object)
-const geometry = new THREE.PlaneGeometry(1, 1, 32, 32);
+const geometry = new THREE.PlaneGeometry(9.6, 5.4, 32, 32);
 const material = new THREE.ShaderMaterial({ 
   vertexShader: `
 
