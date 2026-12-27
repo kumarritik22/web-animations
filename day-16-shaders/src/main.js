@@ -145,7 +145,7 @@ window.addEventListener("click", () => {
   if (intersect.length > 0) {
     gsap.to(material.uniforms.uProgress, {
       value: 1.0,
-      duration: 1,
+      duration: 2,
       ease: "power3.out",
     });
   }
