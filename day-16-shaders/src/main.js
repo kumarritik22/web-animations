@@ -91,7 +91,7 @@ const material = new THREE.ShaderMaterial({
 
       vec2 uv = vUv;
 
-      vec2 dir = normalize(vec2(0.0, 1.0));
+      vec2 dir = normalize(vec2(1.0, 1.0));
 
       float ripple = sin(uProgress * 3.14) * 0.05;
 
@@ -150,7 +150,7 @@ window.addEventListener("click", () => {
   if (intersect.length > 0) {
     gsap.to(material.uniforms.uProgress, {
       value: 1.0,
-      duration: 1.6,
+      duration: 2,
       ease: "power3.out",
     });
   }
@@ -185,12 +185,6 @@ const animate = () => {
   timer.update();
 
   const elapsedTime = timer.getElapsed();
-
-  // cube.rotation.y = elapsedTime;
-
-  // if (mixer) {
-  //   mixer.update(elapsedTime * 0.01);
-  // }
 
   cube.material.uniforms.uTime.value = elapsedTime;
 
