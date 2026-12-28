@@ -82,11 +82,11 @@ camera.position.z = 5;
 
 // scene.add(directionalLightHelper);
 
-const pointLight = new THREE.PointLight("#ffffff", 5, 2, 1);
+// const pointLight = new THREE.PointLight("#ffffff", 5, 2, 1);
 
-pointLight.position.set(0, 2, 0);
+// pointLight.position.set(0, 2, 0);
 
-scene.add(pointLight);
+// scene.add(pointLight);
 
 // const pointLightHelper = new THREE.PointLightHelper(pointLight);
 
