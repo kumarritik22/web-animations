@@ -37,25 +37,25 @@ envMap.load("./envMap.hdr",
 );
 
 // Gltf Loader
-// const gltfLoader = new GLTFLoader();
+const gltfLoader = new GLTFLoader();
 
-// let mixer;
+let mixer;
 
-// gltfLoader.load("./Soldier.glb", (gltf) => {
-//   const model = gltf.scene;
+gltfLoader.load("./Soldier.glb", (gltf) => {
+  const model = gltf.scene;
 
-//   model.position.y = -1;
+  model.position.y = -1;
 
-//   console.log(gltf.animations);
+  console.log(gltf.animations);
 
-//   mixer = new THREE.AnimationMixer(model);
+  mixer = new THREE.AnimationMixer(model);
 
-//   const action = mixer.clipAction(gltf.animations[1]);
+  const action = mixer.clipAction(gltf.animations[1]);
 
-//   action.play();
+  action.play();
 
-//   scene.add(model);
-// });
+  scene.add(model);
+});
 
 // Camera
 const camera = new THREE.PerspectiveCamera(
