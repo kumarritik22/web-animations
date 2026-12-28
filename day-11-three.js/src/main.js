@@ -72,11 +72,11 @@ camera.position.z = 5;
 
 // scene.add(ambientLight);
 
-// const directionalLight = new THREE.DirectionalLight("#ffffff", 3);
+const directionalLight = new THREE.DirectionalLight("#ffffff", 3);
 
-// directionalLight.position.set(-1, 1, -2);
+directionalLight.position.set(-1, 1, -2);
 
-// scene.add(directionalLight);
+scene.add(directionalLight);
 
 // const directionalLightHelper = new THREE.DirectionalLightHelper(directionalLight);
 
