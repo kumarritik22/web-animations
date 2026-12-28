@@ -1,7 +1,7 @@
 import "./style.css";
 import * as THREE from "three";
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { GLTFLoader, HDRLoader } from 'three/examples/jsm/Addons.js';
+import { HDRLoader } from 'three/examples/jsm/Addons.js';
 
 const size = {
   width: window.innerWidth,
