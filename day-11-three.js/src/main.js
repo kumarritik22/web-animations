@@ -88,9 +88,9 @@ camera.position.z = 5;
 
 // scene.add(pointLight);
 
-// const pointLightHelper = new THREE.PointLightHelper(pointLight);
+const pointLightHelper = new THREE.PointLightHelper(pointLight);
 
-// scene.add(pointLightHelper);
+scene.add(pointLightHelper);
 
 // Creating mesh(3d object)
 const geometry = new THREE.BoxGeometry(1, 1, 1);
